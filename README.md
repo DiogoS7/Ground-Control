@@ -51,3 +51,7 @@ If Houston is somewhere else, set `HOUSTON_DIR` to its folder first.
 ## Why Houston is only tested offline
 
 Houston's Power Platform environment was due to be suspended on 15 Dec 2026, so its app and flows can't be tested live. The suite checks what is in its repository, which keeps it free and runnable for good. Launchpad's Salesforce org is still available, so it will be tested live.
+
+## License
+
+[MIT](LICENSE) © Diogo Santos
