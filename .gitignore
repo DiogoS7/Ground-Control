@@ -1,0 +1,37 @@
+# Secrets: Salesforce credentials never go in the repo
+.env
+.env.*
+!.env.example
+*authurl*
+*.key
+*.pem
+# Postman environments can hold tokens. Commit only *.example.postman_environment.json
+*.postman_environment.json
+!*.example.postman_environment.json
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Node and Playwright
+node_modules/
+test-results/
+playwright-report/
+playwright/.auth/
+
+# Raw results of local runs. Signed-off cycles go in reports/
+results/
+
+# Houston, checked out next to the tests by CI
+/houston-src/
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Windows, macOS, editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

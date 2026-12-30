@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * 1" # Mondays, to catch changes made in Houston
+
+permissions:
+  contents: read
+
+jobs:
+  houston-offline:
+    name: Houston offline suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check out Houston, the system under test
+        uses: actions/checkout@v5
+        with:
+          repository: DiogoS7/Houston
+          path: houston-src
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run the suite
+        env:
+          HOUSTON_DIR: ${{ github.workspace }}/houston-src
+        run: python -m pytest -v -rx --junitxml=results/houston-offline.xml
+      - name: Keep the JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: houston-offline-results
+          path: results/

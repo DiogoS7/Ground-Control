@@ -1,0 +1,74 @@
+name: Defect
+description: Something in Launchpad or Houston does not match its requirements
+title: "DEF-000: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: system
+    attributes:
+      label: System under test
+      options: ["Launchpad", "Houston", "Houston to Launchpad link", "Ground Control (the tests themselves)"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v1.1
+    validations:
+      required: true
+  - type: input
+    id: trace
+    attributes:
+      label: Test case and requirement
+      description: IDs from the docs, so the defect can be traced back
+      placeholder: HOU-15, S-03
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How badly it affects the system
+      options:
+        - "1 Critical: data loss, a security hole, or the system can't be used"
+        - "2 Major: a Must requirement fails and there is no workaround"
+        - "3 Minor: a requirement fails, but there is a workaround"
+        - "4 Trivial: cosmetic, or demo data only"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How soon it should be fixed
+      options: ["High: this sprint", "Medium: next sprint", "Low: when convenient"]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the user or persona and the test data
+      value: |
+        1. 
+        2. 
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots, logs or the API response. Remove tokens and session IDs first.
