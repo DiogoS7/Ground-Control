@@ -17,7 +17,7 @@ Ground Control is a QA project. It takes the requirements of [Launchpad](https:/
 | **Launchpad UI** | Key journeys in Lightning Experience | Playwright | Planned |
 | **Quality dashboard** | Pass rate, defects and requirement coverage | Power BI | Planned |
 
-The first run found one defect in Houston's demo data, [DEF-001](docs/houston-test-cases.md#known-defects).
+The first run found one defect in Houston's demo data, [DEF-001](docs/houston-test-cases.md#defects). It has been fixed, retested and closed.
 
 ## Documents
 

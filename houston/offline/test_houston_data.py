@@ -10,10 +10,6 @@ from conftest import day, report
 # The README says the demo data is frozen on this date.
 FREEZE_DATE = date(2026, 10, 12)
 
-# Known defects. The test still runs, but its failure is expected. Once the defect is
-# fixed the test passes, which breaks the build until this marker is removed.
-DEF_001 = pytest.mark.xfail(strict=True, reason="DEF-001: two dates are after the data freeze date")
-
 COLUMNS = {
     "clients": "hou_name hou_industry hou_country",
     "consultants": "hou_name hou_email hou_grade hou_practice hou_targetutilisation hou_manager hou_skillsreviewed",
@@ -205,9 +201,9 @@ def test_hou_14_passed_certifications_have_an_achieved_date(data):
 
 
 @pytest.mark.parametrize("table, column", [
-    pytest.param("consultants", "hou_skillsreviewed", marks=DEF_001),
+    ("consultants", "hou_skillsreviewed"),
     ("consultant_skills", "hou_lastused"),
-    pytest.param("consultant_certifications", "hou_achieveddate", marks=DEF_001),
+    ("consultant_certifications", "hou_achieveddate"),
     ("time_entries", "hou_date"),
 ])
 def test_hou_15_past_events_are_not_after_the_freeze_date(data, table, column):
