@@ -54,4 +54,4 @@ Houston's Power Platform environment was due to be suspended on 15 Dec 2026, so 
 
 ## License
 
-[MIT](LICENSE) © Diogo Santos
+© 2026 Diogo Santos, all rights reserved. You can look at the code and try it, but not reuse it: see [LICENSE](LICENSE).
